@@ -19,6 +19,9 @@ python3 "$SCRIPT_DIR/prepare_mtk_wifi7.py" --root "$PWD" \
     --encryption "${WIFI_ENCRYPTION:-psk-mixed}" --country "${WIFI_COUNTRY:-CN}" \
     --width-2g "${WIFI_2G_WIDTH:-40}" --width-5g "${WIFI_5G_WIDTH:-160}"
 
+# 保留 SDK 的 ucode、EEPROM 与 HNAT 适配；共同的首启策略在此生成。
+bash "$SCRIPT_DIR/Seed-Factory-Defaults.sh"
+
 # ===== 在线升级插件：按机型生成出厂预设 =====
 # 必须在 make defconfig 之前执行：此刻 .config 已含 Config/GENERAL.txt 的
 # CONFIG_PACKAGE_luci-app-online-upgrade=y，脚本据此决定是否生成
@@ -120,3 +123,6 @@ fi
 if [ -n "$WRT_PACKAGE" ]; then
 	echo -e "$WRT_PACKAGE" >> ./.config
 fi
+
+# 删除当前源码已不再提供的旧包请求，仍由严格 defconfig 校验其余配置。
+bash "$SCRIPT_DIR/Normalize-Source-Packages.sh"
