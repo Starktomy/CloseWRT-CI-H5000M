@@ -3,7 +3,7 @@
 # SDK 参数参考 chasey-dev/immortalwrt-mt798x-rebase:
 # dca94685cd73309b9902b1976aab4b2deccf86eb
 # defconfig/low-mem-512m/mt7987-mt7992-be7200.config
-# 仅取 SDK 部分；设备选择由五个 H5000M 配置提供。
+# 仅取 SDK 部分；设备选择由 H5000M.txt 提供。
 # H5000M 校准数据：eMMC PARTLABEL=factory，offset=0，size=0x1e00。
 # 空 factory 使用原厂 BE5040 iPAiLNA 备用 EEPROM；有效本机 EEPROM 优先。
 

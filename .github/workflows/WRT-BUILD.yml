@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (C) 2026 VIKINGYFY
 
-# 单套手动构建；五套批量构建使用 MTK-AUTO。
+# 单套手动构建；三套批量构建使用 MTK-AUTO。
 name: WRT-BUILD
 
 on:
@@ -14,10 +14,8 @@ on:
         type: choice
         options:
           - H5000M-qmodem-next
-          - H5000M-qmodem
           - H5000M-modem-pro
           - H5000M-mt5700
-          - H5000M-mt5700m
       PACKAGE:
         description: '手动追加插件包（多行请用换行隔开）'
         required: false
@@ -36,8 +34,5 @@ jobs:
     uses: ./.github/workflows/WRT-CORE.yml
     with:
       WRT_CONFIG: ${{ inputs.CONFIG }}
-      WRT_REPO: https://github.com/chasey-dev/immortalwrt-mt798x-rebase.git
-      WRT_BRANCH: 25.12-dev-wifi7
-      WRT_SOURCE: chasey-dev/immortalwrt-mt798x-rebase
       WRT_PACKAGE: ${{ inputs.PACKAGE }}
       WRT_TEST: ${{ toJSON(inputs.TEST) }}

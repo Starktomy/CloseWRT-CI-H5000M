@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (C) 2026 VIKINGYFY
 
-# 定时自动编译：北京时间每月单数日 05:00，Auto-Clean 清理成功后构建五套方案
+# 定时自动编译：北京时间每月单数日 05:00，Auto-Clean 清理成功后构建三套方案
 name: MTK-AUTO
 
 on:
@@ -18,7 +18,7 @@ on:
         required: false
         type: string
       TEST:
-        description: '仅检查五套插件与配置，不编译固件'
+        description: '仅检查三套插件与配置，不编译固件'
         required: false
         default: false
         type: boolean
@@ -34,32 +34,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          # H5000M：Next / 传统版 / Modem Pro / MT5700 / MT5700M
-          # 五套方案统一使用 H5000M 对应的厂商 Wi-Fi 7 SDK 分支。
-          - CONFIG: H5000M-qmodem-next
-            SOURCE: chasey-dev/immortalwrt-mt798x-rebase
-            BRANCH: 25.12-dev-wifi7
-          - CONFIG: H5000M-qmodem
-            SOURCE: chasey-dev/immortalwrt-mt798x-rebase
-            BRANCH: 25.12-dev-wifi7
-          - CONFIG: H5000M-modem-pro
-            SOURCE: chasey-dev/immortalwrt-mt798x-rebase
-            BRANCH: 25.12-dev-wifi7
-          - CONFIG: H5000M-mt5700
-            SOURCE: chasey-dev/immortalwrt-mt798x-rebase
-            BRANCH: 25.12-dev-wifi7
-          - CONFIG: H5000M-mt5700m
-            SOURCE: chasey-dev/immortalwrt-mt798x-rebase
-            BRANCH: 25.12-dev-wifi7
+        CONFIG:
+          - H5000M-qmodem-next
+          - H5000M-modem-pro
+          - H5000M-mt5700
 
     uses: ./.github/workflows/WRT-CORE.yml
     with:
       WRT_CONFIG: ${{ matrix.CONFIG }}
-
-      WRT_REPO: https://github.com/${{ matrix.SOURCE }}.git
-      WRT_BRANCH: ${{ matrix.BRANCH }}
-      WRT_SOURCE: ${{ matrix.SOURCE }}
-
       WRT_PACKAGE: ${{ inputs.PACKAGE }}
       WRT_TEST: ${{ toJSON(inputs.TEST || false) }}

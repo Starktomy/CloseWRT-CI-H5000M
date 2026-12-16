@@ -4,7 +4,7 @@
 name: Auto-Clean
 
 on:
-  # 北京时间每月单数日 05:00 清理，成功后联动 MTK-AUTO 构建五套方案。
+  # 北京时间每月单数日 05:00 清理，成功后联动 MTK-AUTO 构建三套方案。
   schedule:
     - cron: '0 5 1-31/2 * *'
       timezone: Asia/Shanghai

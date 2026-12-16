@@ -137,7 +137,7 @@ class ConfigMergeTests(unittest.TestCase):
                 ["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c",
                  "make() { return 0; }\n" + script], cwd=work,
                 env={**os.environ, "GITHUB_WORKSPACE": str(work),
-                     "WRT_CONFIG_FILE": str(work / "Config/H5000M-modem-pro.txt"),
+                     "WRT_CONFIG_FILE": str(work / "Config/H5000M.txt"),
                      "WRT_VARIANT": "modem-pro", "WRT_VARIANT_CONFIG": "MODEM-PRO.txt"},
                 capture_output=True, text=True,
             )
